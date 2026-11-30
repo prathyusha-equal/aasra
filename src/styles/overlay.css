@@ -1,0 +1,112 @@
+/* Voice-only overlay captions, Aasra logo button, demo input. */
+/* voice-only overlay + Aasra button */
+.assist {
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 0;
+}
+.amark {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #ff9a57, #d9530f 60%, #b23f05);
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 6px 16px -4px rgba(120, 40, 0, 0.55),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
+.amark svg {
+  width: 52px;
+  height: 52px;
+}
+.assist.on .amark {
+  background: radial-gradient(circle at 30% 25%, #8c7bff, #3b2f98 65%);
+}
+.assist.on::after {
+  border-radius: 50% !important;
+  border-color: var(--primary) !important;
+}
+.sheet .msg.user {
+  background: none !important;
+  color: var(--muted);
+  font-size: 14px;
+  align-self: center;
+  text-align: center;
+  padding: 0;
+  border-radius: 0;
+  max-width: 100%;
+}
+.sheet .msg.user::before {
+  content: "“";
+}
+.sheet .msg.user::after {
+  content: "”";
+}
+.sheet .msg.aasra {
+  background: none;
+  align-self: stretch;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 0;
+  max-width: 100%;
+}
+.sheet .msg.aasra.thinking {
+  font-size: 22px;
+  letter-spacing: 4px;
+}
+.demotype {
+  display: flex;
+  gap: 8px;
+  max-width: 400px;
+  margin: 12px auto 0;
+}
+.demotype input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--surface);
+  min-height: 44px;
+}
+.demotype button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0 18px;
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 600;
+  min-height: 44px;
+}
+.vlogo {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #ff9a57, #d9530f 60%, #b23f05);
+  display: grid;
+  place-items: center;
+}
+.vlogo svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Listening in the top pill */
+.sheet.mini.listening .wave {
+  display: flex !important;
+  height: 22px;
+  margin: 0 2px;
+  flex: none;
+  gap: 3px;
+}
+.sheet.mini.listening .wave i {
+  width: 4px;
+  height: 20px;
+}

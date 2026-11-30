@@ -1,0 +1,93 @@
+/* Design tokens: colour roles for light and dark themes. */
+:root {
+  --page: #fff4ea;
+  --surface: #ffffff;
+  --c1: #fff6ee;
+  --c2: #fdebdd;
+  --c3: #f8dcc6;
+  --ink: #1f1a2e;
+  --muted: #5b5670;
+  --outline: #e9d6c6;
+  --primary: #d9530f;
+  --on-primary: #ffffff;
+  --pc: #ffe0cc;
+  --on-pc: #5a2000;
+  --indigo: #3b2f98;
+  --indigo2: #6a3fb5;
+  --green: #1e8e3e;
+  --tc: #e7e2ff;
+  --on-tc: #2a2066;
+  --ec: #ffdad6;
+  --on-ec: #410002;
+  --error: #c62828;
+  --frame: #1f2124;
+  --frame-edge: #3a3d42;
+  --teal: var(--primary);
+  --teal-ink: var(--on-primary);
+  --teal-soft: var(--pc);
+  --marigold: #f59e0b;
+  --marigold-ink: #3a2a00;
+  --sunk: var(--c2);
+  --line: var(--outline);
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #140f1f;
+    --surface: #1b1628;
+    --c1: #221c32;
+    --c2: #2a2340;
+    --c3: #342c4e;
+    --ink: #f2eefa;
+    --muted: #bdb6d2;
+    --outline: #3e3658;
+    --primary: #ff8a4c;
+    --on-primary: #2b1000;
+    --pc: #5a2a10;
+    --on-pc: #ffe0cc;
+    --indigo: #3b2f98;
+    --indigo2: #6a3fb5;
+    --green: #5bd07a;
+    --tc: #2e2766;
+    --on-tc: #e7e2ff;
+    --ec: #93000a;
+    --on-ec: #ffdad6;
+    --error: #ffb4ab;
+    --frame: #000000;
+    --frame-edge: #2a2d31;
+    --marigold: #fbbf24;
+    --marigold-ink: #2a1c00;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #140f1f;
+  --surface: #1b1628;
+  --c1: #221c32;
+  --c2: #2a2340;
+  --c3: #342c4e;
+  --ink: #f2eefa;
+  --muted: #bdb6d2;
+  --outline: #3e3658;
+  --primary: #ff8a4c;
+  --on-primary: #2b1000;
+  --pc: #5a2a10;
+  --on-pc: #ffe0cc;
+  --indigo: #3b2f98;
+  --indigo2: #6a3fb5;
+  --green: #5bd07a;
+  --tc: #2e2766;
+  --on-tc: #e7e2ff;
+  --ec: #93000a;
+  --on-ec: #ffdad6;
+  --error: #ffb4ab;
+  --frame: #000000;
+  --frame-edge: #2a2d31;
+  --marigold: #fbbf24;
+  --marigold-ink: #2a1c00;
+
+  color-scheme: dark;
+}

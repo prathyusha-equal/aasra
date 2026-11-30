@@ -1,0 +1,91 @@
+/* Siri-style dictation: a glowing screen edge and live words while listening. */
+@property --sa {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.siriglow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 7;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.siriglow::before,
+.siriglow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 5px;
+  background: conic-gradient(from var(--sa), #ff7a2f, #ff4fa3, #8c7bff, #3bc9ff, #ffd166, #ff7a2f);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: siri-spin 3.2s linear infinite;
+}
+.siriglow::after {
+  padding: 14px;
+  filter: blur(16px);
+  opacity: 0.75;
+}
+@keyframes siri-spin {
+  to {
+    --sa: 360deg;
+  }
+}
+.screen.siri .siriglow {
+  opacity: 1;
+}
+.dictation {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 52px;
+  z-index: 8;
+  text-align: center;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px -12px rgba(40, 20, 80, 0.35);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  pointer-events: none;
+}
+.screen.siri .dictation {
+  opacity: 1;
+  transform: none;
+}
+.dtext {
+  display: block;
+  font-size: 21px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--ink);
+  min-height: 1.35em;
+}
+.dtext.placeholder {
+  color: var(--muted);
+  font-weight: 500;
+}
+.dhint {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .siriglow::before,
+  .siriglow::after {
+    animation: none;
+  }
+}

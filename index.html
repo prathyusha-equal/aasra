@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Aasra: A voice app that gives older people and people with disabilities the freedom to use their phones on their own, hands-free."
+    />
+    <title>Aasra prototype</title>
+    <link rel="icon" href="./aasra-logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-DH_VZFky.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BqiF6MHT.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">
+          <h1>Aasra</h1>
+          <p>
+            A voice app that gives older people and people with disabilities the freedom to use their phones
+            on their own, hands-free. Speak to Amma’s phone on the left; help her from Raghu’s phone on the
+            right.
+          </p>
+        </div>
+        <div class="controls">
+          <label for="lang">Amma speaks</label>
+          <select id="lang">
+            <option value="te">Telugu</option>
+            <option value="hi">Hindi</option>
+            <option value="en">English</option>
+          </select>
+          <button id="reset" type="button">Reset demo</button>
+        </div>
+      </header>
+
+      <div class="tabs" role="group" aria-label="Choose a phone">
+        <button id="tabUser" aria-pressed="true">Amma’s phone</button>
+        <button id="tabFam" aria-pressed="false">Raghu’s phone</button>
+      </div>
+
+      <div class="stage">
+        <section class="col" id="colUser" aria-label="Amma's phone">
+          <h2>Amma’s phone (Lakshmi, 68)</h2>
+          <div class="phone">
+            <div class="screen">
+              <div class="sbar">
+                <span>9:41</span><span class="cam" aria-hidden="true"></span
+                ><span class="sicons" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24"><path d="M2 22h20V2z" /></svg
+                  ><svg viewBox="0 0 24 24"><path d="M12 21 1 8a16 16 0 0 1 22 0z" /></svg
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M15.7 4H14V2h-4v2H8.3A1.3 1.3 0 0 0 7 5.3v15.4A1.3 1.3 0 0 0 8.3 22h7.4a1.3 1.3 0 0 0 1.3-1.3V5.3A1.3 1.3 0 0 0 15.7 4z"
+                    /></svg
+                ></span>
+              </div>
+              <div class="home" id="home">
+                <div class="glance">
+                  <div class="gtime">9:41</div>
+                  <div class="gdate">Monday, 30 November</div>
+                </div>
+                <div class="apps">
+                  <button class="app" type="button" data-app="Phone">
+                    <span class="ico"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"
+                        /></svg></span
+                    ><span>Phone</span></button
+                  ><button class="app" type="button" data-app="Messages">
+                    <span class="ico"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 5h16v11H8l-4 4z" /></svg></span
+                    ><span>Messages</span></button
+                  ><button class="app" type="button" data-app="WhatsApp">
+                    <span class="ico"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z" /></svg></span
+                    ><span>WhatsApp</span></button
+                  ><button class="app" type="button" data-app="YouTube">
+                    <span class="ico"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="6" width="18" height="12" rx="3" />
+                        <path d="m10 9.5 5 2.5-5 2.5z" /></svg></span
+                    ><span>YouTube</span></button
+                  ><button class="app" type="button" data-app="Rapido">
+                    <span class="ico"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="6.5" cy="17" r="2.5" />
+                        <circle cx="17.5" cy="17" r="2.5" />
+                        <path d="M9 17h6l-3-7H9m6 0h3l2 7" /></svg></span
+                    ><span>Rapido</span></button
+                  ><button class="app" type="button" data-app="Photos">
+                    <span class="ico"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <circle cx="9" cy="10" r="2" />
+                        <path d="m21 16-5-5-9 9" /></svg></span
+                    ><span>Photos</span></button
+                  ><button class="app" type="button" data-app="Camera">
+                    <span class="ico"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+                        <circle cx="12" cy="13" r="3.5" /></svg></span
+                    ><span>Camera</span></button
+                  ><button class="app" type="button" data-app="Settings">
+                    <span class="ico"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+                        <circle cx="16" cy="7" r="2" />
+                        <circle cx="10" cy="17" r="2" /></svg></span
+                    ><span>Settings</span>
+                  </button>
+                </div>
+                <div class="hotseat">
+                  <button class="app" type="button" data-app="Phone">
+                    <span class="ico"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"
+                        /></svg
+                    ></span></button
+                  ><button class="app" type="button" data-app="Messages">
+                    <span class="ico"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 5h16v11H8l-4 4z" /></svg
+                    ></span></button
+                  ><button class="app" type="button" data-app="WhatsApp">
+                    <span class="ico"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z" /></svg
+                    ></span></button
+                  ><button class="app" type="button" data-app="Camera">
+                    <span class="ico"
+                      ><svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+                        <circle cx="12" cy="13" r="3.5" /></svg
+                    ></span>
+                  </button>
+                </div>
+                <div class="hometoast" id="homeToast" role="status"></div>
+              </div>
+              <div class="appview" id="appview" aria-live="polite"></div>
+              <div class="siriglow" aria-hidden="true"></div>
+              <div class="dictation" id="dictation" aria-live="polite">
+                <span class="dtext" id="dtext"></span><span class="dhint" id="dhint"></span>
+              </div>
+              <section class="sheet" id="sheet" aria-label="Aasra voice" aria-hidden="true">
+                <div class="vhead">
+                  <span class="vbrand"
+                    ><span class="vlogo"
+                      ><svg viewBox="0 0 48 48" aria-hidden="true">
+                        <path
+                          d="M10 21.5 24 10l14 11.5"
+                          fill="none"
+                          stroke="#fff"
+                          stroke-width="3.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <rect x="19.6" y="16.5" width="8.8" height="14" rx="4.4" fill="#fff" />
+                        <path
+                          d="M15.8 26.5a8.2 8.2 0 0 0 16.4 0"
+                          fill="none"
+                          stroke="#fff"
+                          stroke-width="2.6"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M24 34.7v3.6M20 38.6h8"
+                          fill="none"
+                          stroke="#fff"
+                          stroke-width="2.6"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M11.2 26a7.5 7.5 0 0 0 0 7M36.8 26a7.5 7.5 0 0 1 0 7"
+                          fill="none"
+                          stroke="#FFD08A"
+                          stroke-width="2.2"
+                          stroke-linecap="round"
+                        /></svg></span
+                    >Aasra</span
+                  >
+                  <span class="barright"
+                    ><span class="pill" id="userLink"><span class="dot"></span>Linked with Raghu</span
+                    ><button class="closesheet" id="closeSheet" type="button" aria-label="Close Aasra">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M6 6l12 12M18 6 6 18" />
+                      </svg></button
+                  ></span>
+                </div>
+                <div class="wave" id="wave" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="live" id="live">Tap or hold the Aasra button to talk</div>
+                <div class="chat" id="chat" aria-live="polite"></div>
+              </section>
+              <div class="gnav" aria-hidden="true"><span></span></div>
+              <button class="assist" id="mic" aria-label="Aasra. Tap or hold to talk">
+                <span class="amark"
+                  ><svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path
+                      d="M10 21.5 24 10l14 11.5"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-width="3.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <rect x="19.6" y="16.5" width="8.8" height="14" rx="4.4" fill="#fff" />
+                    <path
+                      d="M15.8 26.5a8.2 8.2 0 0 0 16.4 0"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M24 34.7v3.6M20 38.6h8"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M11.2 26a7.5 7.5 0 0 0 0 7M36.8 26a7.5 7.5 0 0 1 0 7"
+                      fill="none"
+                      stroke="#FFD08A"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    /></svg
+                ></span>
+              </button>
+            </div>
+          </div>
+          <div class="chips" aria-label="Try saying">
+            <button class="chip" data-say="Book a Rapido to Apollo Hospital">
+              Book a Rapido to Apollo Hospital
+            </button>
+            <button class="chip" data-say="అపోలో హాస్పిటల్‌కి రాపిడో బుక్ చేయి">అపోలో హాస్పిటల్‌కి రాపిడో బుక్ చేయి</button>
+            <button class="chip" data-say="Play Hanuman Chalisa">Play Hanuman Chalisa</button>
+            <button class="chip" data-say="హనుమాన్ చాలీసా పెట్టు">హనుమాన్ చాలీసా పెట్టు</button>
+            <button class="chip" data-say="Can I take two sugar tablets?">
+              Can I take two sugar tablets?
+            </button>
+            <button class="chip" data-say="Tell Raghu I have reached the temple">
+              Tell Raghu I have reached
+            </button>
+            <button class="chip" data-say="Remove Raghu's access">Remove Raghu’s access</button>
+            <button class="chip alert" id="scamDemo">Simulate a scam SMS</button>
+          </div>
+          <form class="demotype" id="typeForm">
+            <input
+              id="typeIn"
+              placeholder="No mic? Type what Amma would say"
+              aria-label="Type what Amma would say (demo)"
+            />
+            <button type="submit">Say it</button>
+          </form>
+        </section>
+
+        <section class="col" id="colFam" aria-label="Raghu's phone">
+          <h2>Raghu’s phone (son, in Bengaluru)</h2>
+          <div class="phone">
+            <div class="screen">
+              <div class="sbar">
+                <span>9:41</span><span class="cam" aria-hidden="true"></span
+                ><span class="sicons" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24"><path d="M2 22h20V2z" /></svg
+                  ><svg viewBox="0 0 24 24"><path d="M12 21 1 8a16 16 0 0 1 22 0z" /></svg
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M15.7 4H14V2h-4v2H8.3A1.3 1.3 0 0 0 7 5.3v15.4A1.3 1.3 0 0 0 8.3 22h7.4a1.3 1.3 0 0 0 1.3-1.3V5.3A1.3 1.3 0 0 0 15.7 4z"
+                    /></svg
+                ></span>
+              </div>
+              <div class="famhead">
+                <div class="fh-top">
+                  <div>
+                    <div class="fh-hi">Namaste, Raghu</div>
+                    <div class="fh-sub">Aasra Family</div>
+                  </div>
+                  <span class="pill" id="famLink"><span class="dot"></span>Linked to Amma</span>
+                </div>
+                <div class="ammacard">
+                  <span class="aav">LK</span>
+                  <div class="ainfo">
+                    <b>Amma (Lakshmi)</b><small id="ammaSeen">Active just now · Hyderabad</small>
+                  </div>
+                  <button class="acall" id="callAmma" type="button" aria-label="Call Amma">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="fam" id="fam">
+                <div id="famRemoved" class="removed" hidden>
+                  <p>
+                    <strong>Amma removed your access.</strong> You can’t see her updates or act on her phone
+                    until she links again.
+                  </p>
+                  <button class="btn ghost full" id="relink" type="button">Relink (demo)</button>
+                </div>
+                <div id="famActions">
+                  <div class="tiles">
+                    <button class="tile" type="button" data-go="cardRem">
+                      <span class="tic t1"
+                        ><svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)" />
+                          <path d="m9.5 8.2 4.5 6.4" /></svg></span
+                      >Medicine
+                    </button>
+                    <button class="tile" type="button" data-go="cardCab">
+                      <span class="tic t2"
+                        ><svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <circle cx="6.5" cy="17" r="2.5" />
+                          <circle cx="17.5" cy="17" r="2.5" />
+                          <path d="M9 17h6l-3-7H9m6 0h3l2 7" /></svg></span
+                      >Book cab
+                    </button>
+                    <button class="tile" type="button" data-go="cardMsg">
+                      <span class="tic t3"
+                        ><svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M4 5h16v11H8l-4 4z" /></svg></span
+                      >Message
+                    </button>
+                    <button class="tile" type="button" data-go="cardDay">
+                      <span class="tic t4"
+                        ><svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" /></svg></span
+                      >Her day
+                    </button>
+                  </div>
+                  <div class="trust">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" />
+                      <path d="m9 12 2 2 4-4" /></svg
+                    >Amma approves every action on her phone
+                  </div>
+                  <div class="card" id="cardRem">
+                    <h3>Send a medicine reminder</h3>
+                    <label for="med">Medicine</label>
+                    <select id="med">
+                      <option value="bp">BP tablet</option>
+                      <option value="sugar">Sugar tablet</option>
+                    </select>
+                    <button class="btn full" id="sendRem" type="button">Send reminder</button>
+                  </div>
+                  <div class="card" id="cardCab" style="margin-top: 12px">
+                    <h3>Book a cab for Amma</h3>
+                    <label for="dest">Where to</label>
+                    <select id="dest">
+                      <option value="Temple">Temple, auto ₹90</option>
+                      <option value="Apollo Hospital">Apollo Hospital, auto ₹112</option>
+                      <option value="Home">Home, auto ₹80</option>
+                    </select>
+                    <button class="btn full" id="sendCab" type="button">Request cab</button>
+                    <p class="empty" style="margin: 8px 0 0">Amma’s phone asks her before booking.</p>
+                  </div>
+                  <div class="card" id="cardMsg" style="margin-top: 12px">
+                    <h3>Send a message to read aloud</h3>
+                    <label for="famMsg">Message</label>
+                    <input id="famMsg" placeholder="I’ll call you tonight, Amma" />
+                    <button class="btn full" id="sendMsg" type="button">Send message</button>
+                  </div>
+                </div>
+                <div class="card" id="cardDay">
+                  <h3>Amma’s day</h3>
+                  <ul class="timeline" id="timeline"></ul>
+                </div>
+              </div>
+              <nav class="bnav" aria-label="Family app sections">
+                <button type="button" class="on" data-go="famActions">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 11 12 4l9 7v9H3z" /></svg
+                  >Home
+                </button>
+                <button type="button" data-go="cardDay">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" /></svg
+                  >Activity
+                </button>
+                <button type="button" data-go="cardRem">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 21c1-5 15-5 16 0" /></svg
+                  >Amma
+                </button>
+              </nav>
+              <div class="gnav flow" aria-hidden="true"><span></span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="note">
+        <p>
+          This prototype simulates actions inside other apps, like the Rapido booking and the phone call.
+          YouTube and WhatsApp open for real. The Android version uses the accessibility service to operate
+          any app directly.
+        </p>
+        <p id="status">Loading…</p>
+      </div>
+    </div>
+  </body>
+</html>

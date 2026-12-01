@@ -76,6 +76,10 @@
   background: var(--surface);
   min-height: 44px;
 }
+.demotype.attention input {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent);
+}
 .demotype button {
   border: 0;
   border-radius: 999px;

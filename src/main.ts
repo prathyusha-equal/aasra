@@ -64,6 +64,16 @@ function bootstrap(): void {
   });
   const a = assistant;
 
+  // When voice can't be used, point her at the typing box. On iPhone its keyboard has a
+  // mic key, so she can still speak through the keyboard's own dictation.
+  const offerTyping = () => {
+    const form = byId("typeForm");
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
+    form.classList.add("attention");
+    setTimeout(() => form.classList.remove("attention"), 4000);
+    byId<HTMLInputElement>("typeIn").focus({ preventScroll: true });
+  };
+
   const dictation = new SiriDictation(appLayer.parentElement ?? appLayer, byId("dtext"), byId("dhint"));
   voice = new VoiceInputController(
     recognizer,
@@ -73,6 +83,7 @@ function bootstrap(): void {
     getLang,
     (text) => void a.handle(text),
     () => a.awaitingAnswer,
+    offerTyping,
   );
   const v = voice;
   button = new AssistButton(buttonEl, {
@@ -81,7 +92,10 @@ function bootstrap(): void {
     startListening: () => v.start(),
     stopListening: (cancel) => v.stop(cancel),
     onHoldStart: () => v.markHold(),
-    onUnavailable: () => overlay.hint("Voice works in Chrome. For now, use the suggestions below the phone."),
+    onUnavailable: () => {
+      overlay.hint("Voice works in Chrome. For now, type below or use the suggestions.");
+      offerTyping();
+    },
   });
   voice.attach(button);
 

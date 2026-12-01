@@ -1,6 +1,14 @@
 import { LANGUAGES } from "../../config/languages";
 import type { Lang } from "../../domain/types";
-import { RecognitionError, type RecognitionCallbacks, type SpeechRecognizer } from "./types";
+import {
+  RecognitionError,
+  toRecognitionErrorCode,
+  type RecognitionCallbacks,
+  type SpeechRecognizer,
+} from "./types";
+
+/** Safari sometimes never fires "end" after stop(); finish ourselves after this long. */
+const STOP_GRACE_MS = 1500;
 
 // Minimal typings for the Web Speech API, which TypeScript's DOM lib does not ship.
 interface SpeechResultLike {
@@ -21,6 +29,7 @@ interface WebSpeechRecognition {
   onend: (() => void) | null;
   start(): void;
   stop(): void;
+  abort?(): void;
 }
 type RecognitionCtor = new () => WebSpeechRecognition;
 
@@ -37,6 +46,7 @@ export class WebSpeechRecognizer implements SpeechRecognizer {
   private readonly Ctor = findRecognitionCtor();
   private recognition: WebSpeechRecognition | null = null;
   private active = false;
+  private forceEnd: (() => void) | null = null;
 
   get available(): boolean {
     return this.Ctor !== undefined;
@@ -55,7 +65,22 @@ export class WebSpeechRecognizer implements SpeechRecognizer {
       rec.interimResults = true;
       // Ends on its own when the user stops talking, like Siri.
       rec.continuous = false;
+      let started = false;
+      let ended = false;
+
+      const end = () => {
+        if (ended) return;
+        ended = true;
+        this.forceEnd = null;
+        this.active = false;
+        if (this.recognition === rec) this.recognition = null;
+        cb.onStateChange(false);
+        cb.onEnd();
+      };
+      this.forceEnd = end;
+
       rec.onstart = () => {
+        started = true;
         this.active = true;
         cb.onStateChange(true);
         resolve();
@@ -70,31 +95,57 @@ export class WebSpeechRecognizer implements SpeechRecognizer {
         }
       };
       rec.onerror = (event) => {
-        if (event.error === "not-allowed") {
+        const code = toRecognitionErrorCode(event.error);
+        if (!code) return;
+        if (!started) {
+          // Failed before listening began (e.g. Siri/Dictation off on iPhone): nothing to finish.
+          ended = true;
+          this.forceEnd = null;
           this.active = false;
-          cb.onStateChange(false);
-          reject(new RecognitionError("not_granted"));
+          reject(new RecognitionError(code));
+          return;
         }
+        cb.onError(code);
       };
       rec.onend = () => {
-        this.active = false;
-        cb.onStateChange(false);
-        cb.onEnd();
+        if (!started) {
+          // Ended without ever starting and without an error: treat as unavailable.
+          if (!ended) reject(new RecognitionError("unavailable"));
+          ended = true;
+          this.forceEnd = null;
+          return;
+        }
+        end();
       };
       this.recognition = rec;
       try {
         rec.start();
       } catch {
+        ended = true;
+        this.forceEnd = null;
         reject(new RecognitionError("unavailable"));
       }
     });
   }
 
   stop(): void {
+    const rec = this.recognition;
+    const forceEnd = this.forceEnd;
     try {
-      this.recognition?.stop();
+      rec?.stop();
     } catch {
       // Already stopped.
+    }
+    if (forceEnd) {
+      setTimeout(() => {
+        if (this.forceEnd !== forceEnd) return;
+        try {
+          rec?.abort?.();
+        } catch {
+          // Ignore.
+        }
+        forceEnd();
+      }, STOP_GRACE_MS);
     }
   }
 }

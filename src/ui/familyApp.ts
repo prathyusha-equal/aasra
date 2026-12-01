@@ -39,10 +39,6 @@ export class FamilyApp {
     });
 
     byId("callAmma").addEventListener("click", () => this.store.addEvent("You called Amma"));
-    byId("relink").addEventListener("click", () => {
-      this.store.setLinked(true);
-      this.store.addEvent("Amma linked your app again");
-    });
 
     document.querySelectorAll<HTMLElement>("[data-go]").forEach((trigger) =>
       trigger.addEventListener("click", () => {
@@ -62,6 +58,10 @@ export class FamilyApp {
     setPill(byId("userLink"), linked, "Linked with Raghu", "Not linked");
 
     const list = byId("timeline");
+    if (!linked) {
+      list.replaceChildren(el("li", { class: "empty" }, "Hidden. Amma has removed your access."));
+      return;
+    }
     const items = buildTimeline(snapshot);
     if (!items.length) {
       list.replaceChildren(

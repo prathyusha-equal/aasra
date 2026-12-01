@@ -64,6 +64,8 @@ export class InMemoryFamilyStore implements FamilyStore {
 
   addEvent(text: string, tone: EventTone = "ok"): ActivityEvent {
     const event: ActivityEvent = { id: this.newId(), at: this.now(), text, tone };
+    // Consent: once Amma removes access, nothing new reaches the family app.
+    if (!this.state.linked) return event;
     this.commit({ ...this.state, events: [...this.state.events, event] });
     return event;
   }

@@ -32,8 +32,42 @@ describe("parseIntentByRules", () => {
   it("extracts the message for Raghu", () => {
     expect(parseIntentByRules("Tell Raghu I have reached the temple")).toEqual({
       kind: "sendMessage",
+      contact: "Raghu",
       message: "I have reached the temple",
     });
+  });
+
+  it("treats 'tell Raghu …' as a message even when it mentions an auto or tablets", () => {
+    expect(parseIntentByRules("Tell Raghu I'm going to the hospital by auto")).toEqual({
+      kind: "sendMessage",
+      contact: "Raghu",
+      message: "I'm going to the hospital by auto",
+    });
+    expect(parseIntentByRules("Tell Raghu I took my tablets").kind).toBe("sendMessage");
+  });
+
+  it("sends to the person named, not always Raghu", () => {
+    expect(parseIntentByRules("Message Dr. Sharma that I am feeling better")).toEqual({
+      kind: "sendMessage",
+      contact: "Dr. Sharma",
+      message: "I am feeling better",
+    });
+  });
+
+  it("strips the Hindi 'tell Raghu' instruction from the message", () => {
+    expect(parseIntentByRules("रघु को बता दो मैं पहुँच गई")).toEqual({
+      kind: "sendMessage",
+      contact: "Raghu",
+      message: "मैं पहुँच गई",
+    });
+  });
+
+  it("checks for scams when asked, instead of messaging Raghu", () => {
+    expect(parseIntentByRules("Is this message a scam?").kind).toBe("scamCheck");
+  });
+
+  it("does not mistake ordinary words for scam keywords", () => {
+    expect(parseIntentByRules("what a wonderful day").kind).toBe("unknown");
   });
 
   it("calls the doctor when the doctor is mentioned", () => {

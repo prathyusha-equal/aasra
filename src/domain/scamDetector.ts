@@ -1,5 +1,5 @@
 const SCAM_SIGNALS =
-  /\botp\b|\bkyc\b|\bpin\b|lottery|prize|you have won|blocked|suspend|bit\.ly|tinyurl|https?:\/\/|ओटीपी|ఓటీపీ/i;
+  /\botp\b|\bkyc\b|\bpin\b|lottery|prize|you have won|\bwon\b|reward|refund|blocked|suspend|disconnect|expire|verify|click|urgent|bit\.ly|tinyurl|https?:\/\/|[a-z0-9-]+\.(in|com|xyz|top|link)\b|ओटीपी|ఓటీపీ/i;
 
 /**
  * Flags messages that ask for credentials or push suspicious links.

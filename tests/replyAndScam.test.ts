@@ -30,6 +30,12 @@ describe("isLikelyScam", () => {
     expect(isLikelyScam("You have won a prize! http://bit.ly/x")).toBe(true);
   });
 
+  it("flags urgent payment demands with a web address", () => {
+    expect(
+      isLikelyScam("URGENT: pay your electricity bill at payfast.in or power will be disconnected"),
+    ).toBe(true);
+  });
+
   it("does not flag ordinary messages", () => {
     expect(isLikelyScam("Call me when you reach, Amma")).toBe(false);
   });

@@ -19,7 +19,7 @@ type ReminderRequest = Extract<FamilyRequest, { type: "reminder" }>;
 export type Pending =
   | { kind: "rideDestination" }
   | { kind: "ride"; destination: PlaceName; fare: number; request?: CabRequest }
-  | { kind: "message"; text: string }
+  | { kind: "message"; contact: Contact; text: string }
   | { kind: "call"; contact: Contact }
   | { kind: "reminder"; request: ReminderRequest };
 
@@ -126,13 +126,13 @@ export class Assistant {
       case "playMedia":
         return this.playMedia(intent.query);
       case "sendMessage":
-        return this.draftMessage(intent.message);
+        return this.draftMessage(intent.contact, intent.message);
       case "call":
         return this.askToCall(intent.contact);
       case "health":
         return this.answerHealthQuestion();
       case "scamCheck":
-        return isLikelyScam(intent.text) ? this.warnScam() : this.say((m) => m.safe);
+        return isLikelyScam(intent.text) ? this.warnScam() : this.say((m) => m.noScamSigns);
       case "removeAccess":
         return this.removeFamilyAccess();
       case "unknown":
@@ -158,6 +158,19 @@ export class Assistant {
       this.pending = null;
       await this.startRide(destination);
       return true;
+    }
+    // "No, take me to the temple instead": switch the ride rather than just cancelling.
+    if (pending.kind === "ride" && !pending.request) {
+      const place = matchPlace(text);
+      if (place && place !== pending.destination) {
+        this.pending = null;
+        await this.startRide(place);
+        return true;
+      }
+    }
+    // "Okay, call Raghu" while a ride is waiting is a new request, not a yes to the ride.
+    if ((reply === "yes" || reply === "no") && isDifferentRequest(parseIntentByRules(text), pending)) {
+      return false;
     }
     if (reply === "yes") {
       this.pending = null;
@@ -215,15 +228,14 @@ export class Assistant {
     });
   }
 
-  private async draftMessage(message: string): Promise<void> {
+  private async draftMessage(contact: Contact, message: string): Promise<void> {
     const { overlay, phone } = this.deps;
-    const contact = PROFILE.son;
     overlay.status("Opening WhatsApp…");
     await this.runTask(async (signal) => {
       await phone.draftMessage(contact, message, signal, (t) => overlay.status(t));
       overlay.startTurn();
       overlay.card({ title: `Send to ${contact}?`, body: `“${message}”`, action: { type: "yesNo" } });
-      this.pending = { kind: "message", text: message };
+      this.pending = { kind: "message", contact, text: message };
       this.say((m) => m.messageAsk(contact, message));
     });
   }
@@ -248,20 +260,22 @@ export class Assistant {
   }
 
   private warnScam(): void {
+    const familyLinked = this.deps.store.snapshot().linked;
     this.deps.overlay.card({
       title: "Likely scam",
-      body: "Asks for an OTP or has a suspicious link. Don’t reply.",
-      note: `${PROFILE.son} has been alerted.`,
+      body: "Has scam signs, like an OTP request or a suspicious link. Don’t reply.",
+      note: familyLinked ? `${PROFILE.son} has been alerted.` : undefined,
       tone: "danger",
     });
-    this.say((m) => m.scam);
-    this.deps.store.addEvent("Scam message stopped on Amma’s phone", "bad");
+    this.say((m) => (familyLinked ? `${m.scam} ${m.toldFamily}` : m.scam));
+    if (familyLinked) this.deps.store.addEvent("Scam message flagged on Amma’s phone", "bad");
   }
 
   private removeFamilyAccess(): void {
     this.cancelTask();
-    this.deps.store.setLinked(false);
+    // Tell Raghu first: once unlinked, nothing more reaches his app.
     this.deps.store.addEvent("Amma removed your access", "bad");
+    this.deps.store.setLinked(false);
     this.say((m) => m.accessRemoved);
   }
 
@@ -291,8 +305,17 @@ export class Assistant {
         return this.runTask(async (signal) => {
           await phone.sendMessage(pending.text, signal, status);
           overlay.startTurn();
-          this.say((m) => m.messageSent);
-          store.addEvent("Amma sent you a WhatsApp message");
+          overlay.card({
+            title: `Sent to ${pending.contact}`,
+            body: `“${pending.text}”`,
+            action: {
+              type: "link",
+              label: "Open real WhatsApp",
+              href: `https://wa.me/?text=${encodeURIComponent(pending.text)}`,
+            },
+          });
+          this.say((m) => m.messageSent(pending.contact));
+          if (pending.contact === PROFILE.son) store.addEvent("Amma sent you a WhatsApp message");
         });
       case "call":
         return this.runTask(async (signal) => {
@@ -367,9 +390,27 @@ export class Assistant {
     try {
       await work(controller.signal);
     } catch (error) {
-      if (!isAbortError(error)) throw error;
+      if (isAbortError(error)) return;
+      // Never leave her waiting in silence: say something went wrong and reset the question.
+      console.error(error);
+      this.pending = null;
+      this.deps.overlay.startTurn();
+      this.say((m) => m.error);
     } finally {
       if (this.task === controller) this.task = null;
     }
   }
+}
+
+const SAME_REQUEST: Record<Exclude<Pending["kind"], "rideDestination" | "reminder">, Intent["kind"]> = {
+  ride: "bookRide",
+  message: "sendMessage",
+  call: "call",
+};
+
+/** True when the words ask for something other than the pending question ("Okay, call Raghu"). */
+function isDifferentRequest(intent: Intent, pending: Pending): boolean {
+  if (intent.kind === "unknown") return false;
+  if (pending.kind === "rideDestination" || pending.kind === "reminder") return true;
+  return intent.kind !== SAME_REQUEST[pending.kind];
 }

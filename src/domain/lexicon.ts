@@ -12,6 +12,8 @@ export const LEXICON = {
   call: /\bcall\b|phone|कॉल|फ़ोन|फोन|కాల్|ఫోన్/i,
   message: /\btell\b|message|whatsapp|बता|मैसेज|చెప్పు|మెసేజ్|వాట్సాప్/i,
   removeAccess: /remove.*access|access.*(hata|remove|teese)|యాక్సెస్|एक्सेस/i,
-  scam: /otp|kyc|lottery|prize|won|blocked|urgent|bit\.ly|http|link|ओटीपी|ఓటీపీ/i,
+  scam: /\botp\b|\bkyc\b|lottery|prize|\bwon\b|blocked|urgent|bit\.ly|https?:\/\/|\blink\b|ओटीपी|ఓటీపీ/i,
+  /** Explicit "is this a scam?" questions, checked before messaging so they aren't sent to Raghu. */
+  scamQuestion: /\b(scam|fraud|spam|fake)\b|धोखा|फ्रॉड|మోసం|ఫ్రాడ్/i,
   doctor: /doctor|sharma|డాక్టర్|डॉक्टर/i,
 } as const;

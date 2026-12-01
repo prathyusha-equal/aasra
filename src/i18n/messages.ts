@@ -10,12 +10,15 @@ export interface Messages {
   cancelled: string;
   playing(title: string): string;
   messageAsk(contact: string, message: string): string;
-  messageSent: string;
+  messageSent(contact: string): string;
   callAsk(contact: string): string;
   calling(contact: string): string;
   health: string;
   scam: string;
-  safe: string;
+  toldFamily: string;
+  /** Never "this is safe": a keyword check can't promise that. */
+  noScamSigns: string;
+  error: string;
   reminder(medicine: string): string;
   takenAck: string;
   familyMessage(text: string): string;
@@ -33,12 +36,15 @@ const en: Messages = {
   cancelled: "Okay, I won’t do it.",
   playing: (q) => `Playing ${q} on YouTube.`,
   messageAsk: (c, m) => `Send to ${c} on WhatsApp: “${m}”?`,
-  messageSent: "Sent to Raghu.",
+  messageSent: (c) => `Sent to ${c}.`,
   callAsk: (c) => `Call ${c}?`,
   calling: (c) => `Calling ${c}.`,
   health: "Don’t take two together. Let’s ask Dr. Sharma. Shall I call him?",
-  scam: "Careful. This message asks for your OTP. Banks never do this. Don’t reply. I’ve told Raghu.",
-  safe: "This message looks safe.",
+  scam: "Careful. This message looks like a scam. Banks never ask for your OTP or PIN. Don’t reply.",
+  toldFamily: "I’ve told Raghu.",
+  noScamSigns:
+    "I don’t see the usual scam signs. Still, never share an OTP or PIN. If you’re unsure, ask Raghu.",
+  error: "Sorry, something went wrong. Please try again.",
   reminder: (m) => `Time for your ${m}. Say “taken” when done.`,
   takenAck: "Great, I’ve let Raghu know.",
   familyMessage: (t) => `Message from Raghu: ${t}`,
@@ -56,12 +62,14 @@ const hi: Messages = {
   cancelled: "ठीक है, नहीं करती।",
   playing: (q) => `YouTube पर ${q} चला रही हूँ।`,
   messageAsk: (c, m) => `${c} को WhatsApp पर भेजूँ: “${m}”?`,
-  messageSent: "रघु को भेज दिया।",
+  messageSent: (c) => `${c} को भेज दिया।`,
   callAsk: (c) => `${c} को कॉल करूँ?`,
   calling: (c) => `${c} को कॉल कर रही हूँ।`,
   health: "दो गोलियाँ साथ में मत लीजिए। डॉ. शर्मा से पूछ लेते हैं। उन्हें कॉल करूँ?",
-  scam: "सावधान। यह संदेश आपका OTP माँग रहा है। बैंक ऐसा कभी नहीं करते। जवाब मत दीजिए। मैंने रघु को बता दिया है।",
-  safe: "यह संदेश सुरक्षित लगता है।",
+  scam: "सावधान। यह संदेश धोखा लगता है। बैंक कभी OTP या PIN नहीं माँगते। जवाब मत दीजिए।",
+  toldFamily: "मैंने रघु को बता दिया है।",
+  noScamSigns: "इसमें धोखे के आम निशान नहीं दिखे। फिर भी OTP या PIN कभी मत बताइए। शक हो तो रघु से पूछ लीजिए।",
+  error: "माफ़ कीजिए, कुछ गड़बड़ हो गई। फिर से कोशिश कीजिए।",
   reminder: (m) => `आपकी ${m} का समय हो गया। लेने के बाद “ले ली” बोलिए।`,
   takenAck: "बढ़िया, मैंने रघु को बता दिया।",
   familyMessage: (t) => `रघु का संदेश: ${t}`,
@@ -79,12 +87,14 @@ const te: Messages = {
   cancelled: "సరే, చేయను.",
   playing: (q) => `YouTube లో ${q} ప్లే చేస్తున్నాను.`,
   messageAsk: (c, m) => `${c} కి WhatsApp లో పంపమంటారా: “${m}”?`,
-  messageSent: "రఘుకి పంపాను.",
+  messageSent: (c) => `${c}కి పంపాను.`,
   callAsk: (c) => `${c} కి కాల్ చేయమంటారా?`,
   calling: (c) => `${c} కి కాల్ చేస్తున్నాను.`,
   health: "రెండు మాత్రలు కలిపి వేసుకోకండి. డాక్టర్ శర్మ గారిని అడుగుదాం. వారికి కాల్ చేయమంటారా?",
-  scam: "జాగ్రత్త. ఈ మెసేజ్ మీ OTP అడుగుతోంది. బ్యాంకులు ఇలా అడగవు. రిప్లై ఇవ్వకండి. రఘుకి చెప్పాను.",
-  safe: "ఈ మెసేజ్ సురక్షితంగా ఉంది.",
+  scam: "జాగ్రత్త. ఈ మెసేజ్ మోసంలా ఉంది. బ్యాంకులు OTP లేదా PIN ఎప్పుడూ అడగవు. రిప్లై ఇవ్వకండి.",
+  toldFamily: "రఘుకి చెప్పాను.",
+  noScamSigns: "ఇందులో మోసం సంకేతాలు కనిపించలేదు. అయినా OTP లేదా PIN ఎవరికీ చెప్పకండి. అనుమానం ఉంటే రఘుని అడగండి.",
+  error: "క్షమించండి, ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి.",
   reminder: (m) => `మీ ${m} వేసుకునే సమయం అయింది. వేసుకున్నాక “వేసుకున్నా” అని చెప్పండి.`,
   takenAck: "బాగుంది, రఘుకి తెలియజేశాను.",
   familyMessage: (t) => `రఘు నుండి మెసేజ్: ${t}`,

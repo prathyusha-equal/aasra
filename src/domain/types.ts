@@ -9,7 +9,7 @@ export type MedicineId = "bp" | "sugar";
 export type Intent =
   | { kind: "bookRide"; destination: PlaceName | null }
   | { kind: "playMedia"; query: string }
-  | { kind: "sendMessage"; message: string }
+  | { kind: "sendMessage"; contact: Contact; message: string }
   | { kind: "call"; contact: Contact }
   | { kind: "health" }
   | { kind: "scamCheck"; text: string }

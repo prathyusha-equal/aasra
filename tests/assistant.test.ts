@@ -169,4 +169,64 @@ describe("Assistant", () => {
       fallbackText: undefined,
     });
   });
+
+  it("treats 'Okay, call Raghu' as a new request, not a yes to the pending ride", async () => {
+    await assistant.handle("Book a Rapido to Apollo Hospital");
+    await assistant.handle("Okay, call Raghu");
+    expect(phone.bookRide).not.toHaveBeenCalled();
+    expect(assistant.pendingQuestion).toEqual({ kind: "call", contact: "Raghu" });
+  });
+
+  it("switches the ride when she names another place instead of yes", async () => {
+    await assistant.handle("Book a Rapido to Apollo Hospital");
+    await assistant.handle("No, take me to the temple instead");
+    expect(phone.bookRide).not.toHaveBeenCalled();
+    expect(assistant.pendingQuestion).toMatchObject({ kind: "ride", destination: "Temple" });
+  });
+
+  it("still accepts a yes that repeats the same request", async () => {
+    await assistant.handle("Call Raghu");
+    await assistant.handle("Yes, call him");
+    expect(phone.placeCall).toHaveBeenCalledWith("Raghu", expect.any(AbortSignal), expect.any(Function));
+  });
+
+  it("messages the doctor when asked, and doesn't log it to Raghu", async () => {
+    await assistant.handle("Message Dr. Sharma that I am feeling better");
+    expect(assistant.pendingQuestion).toEqual({
+      kind: "message",
+      contact: "Dr. Sharma",
+      text: "I am feeling better",
+    });
+    await assistant.answer("yes");
+    expect(overlay.captions.at(-1)).toBe("Sent to Dr. Sharma.");
+    expect(overlay.cards.at(-1)?.action).toMatchObject({
+      type: "link",
+      href: expect.stringContaining("wa.me"),
+    });
+    expect(store.snapshot().events).toHaveLength(0);
+  });
+
+  it("never says a message is safe", async () => {
+    await assistant.handle("Is this a scam: your parcel is waiting");
+    expect(overlay.captions.at(-1)).not.toMatch(/safe/i);
+    expect(overlay.captions.at(-1)).toContain("OTP");
+  });
+
+  it("stops telling Raghu anything once access is removed", async () => {
+    await assistant.handle("Remove Raghu's access");
+    const eventsAfterRemoval = store.snapshot().events.length;
+    await assistant.receiveSms("VK-BNKKYC", "Share the OTP to avoid account block");
+    expect(overlay.captions.at(-1)).not.toContain("Raghu");
+    expect(store.snapshot().events).toHaveLength(eventsAfterRemoval);
+  });
+
+  it("says something went wrong instead of failing silently", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    phone.quoteRide = vi.fn(async () => {
+      throw new Error("app crashed");
+    });
+    await assistant.handle("Book a Rapido to Apollo Hospital");
+    expect(overlay.captions.at(-1)).toBe("Sorry, something went wrong. Please try again.");
+    expect(assistant.awaitingAnswer).toBe(false);
+  });
 });

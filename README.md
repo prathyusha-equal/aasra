@@ -6,6 +6,25 @@
 
 Built for _India Runs on Voice_ (Scaler × Wispr Flow), Theme 5: Everyday access.
 
+**▶ Try it live: https://prathyusha-equal.github.io/aasra/** (no install, no sign-in)
+
+### Where voice works
+
+| Device / browser            | Voice input                                                                                 |
+| --------------------------- | ------------------------------------------------------------------------------------------- |
+| Chrome or Edge on a desktop | ✅ Allow the microphone when asked                                                          |
+| Chrome on Android           | ✅ Allow the microphone when asked                                                          |
+| iPhone / iPad (any browser) | ⚠️ Turn on Dictation (Settings → General → Keyboard). If it still fails, use the typing box |
+| Safari on Mac, Firefox      | ⚠️ Limited or none. Aasra says so and points to the typing box                              |
+
+Every flow also works without a microphone: tap a suggestion chip or type in the box below the phone. On iPhone, the keyboard's own mic key works in that box.
+
+### What is real and what is simulated
+
+- **Real:** speech recognition and spoken replies (the browser's Web Speech API), intent understanding in Telugu, Hindi and English, the yes-before-action rule, scam-signal checks, and the live family sync between two tabs. YouTube and WhatsApp can be opened for real from the result card.
+- **Simulated:** the Rapido, WhatsApp, Phone and Messages screens are mock-ups that show what the Android app would tap through. No ride is booked and no message is sent.
+- **Not yet built:** the items under [Production path](#production-path-android).
+
 ## Quick start
 
 **With Docker (one command):**
@@ -25,13 +44,13 @@ npm run dev        # http://localhost:5173
 
 Open it in Chrome or Edge for voice input. Without a microphone, use the suggestion chips or the demo box below the phone.
 
-| Command                                                  | What it does                                  |
-| -------------------------------------------------------- | --------------------------------------------- |
-| `npm run dev`                                            | Start the dev server with hot reload          |
-| `npm test`                                               | Run unit tests (Vitest, jsdom)                |
-| `npm run check`                                          | Typecheck, lint and test, as CI does          |
-| `npm run build`                                          | Typecheck and build static files into `dist/` |
-| `docker build -t aasra . && docker run -p 8080:80 aasra` | Build, verify and serve with nginx            |
+| Command                                                  | What it does                                   |
+| -------------------------------------------------------- | ---------------------------------------------- |
+| `npm run dev`                                            | Start the dev server with hot reload           |
+| `npm test`                                               | Run unit tests (Vitest, jsdom)                 |
+| `npm run check`                                          | Typecheck, lint and test, as CI does           |
+| `npm run build`                                          | Typecheck and build static files into `dist/`  |
+| `docker build -t aasra . && docker run -p 8080:80 aasra` | Typecheck, lint, test, build and serve (nginx) |
 
 ## What the prototype shows
 
